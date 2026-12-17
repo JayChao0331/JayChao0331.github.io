@@ -1,6 +1,6 @@
 /* Personal settings for the HTML edition of Minimal Light. */
 :root {
-  color-scheme: light dark;
+  color-scheme: only light;
   --rule: #d8e1e9;
   --accent: #043361;
   --hover: #126a9c;
@@ -98,10 +98,50 @@ main h2::after {
 }
 /* Space for the empty sections disappears as soon as an entry is added. */
 main h2:only-child { margin-bottom: .3rem; }
-@media (prefers-color-scheme: dark) {
-  :root { --rule: #404657; --accent: #90d4f6; --hover: #ace0fb; }
-  h1, h2, h3, h4 { color: var(--accent); }
-  .social-icons img { filter: brightness(0) saturate(100%) invert(87%) sepia(32%) saturate(1291%) hue-rotate(169deg); }
+h1, h2, h3, h4 { color: var(--accent); }
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --rule: #404657;
+    --accent: #90d4f6;
+    --hover: #ace0fb;
+  }
+  [data-theme="dark"] .social-icons img {
+    filter: brightness(0) saturate(100%) invert(87%) sepia(32%) saturate(1291%) hue-rotate(169deg);
+  }
+}
+
+/* Keep the button in the outer margin. On smaller screens it scrolls with the page. */
+#theme-toggle:not([hidden]) {
+  position: absolute;
+  top: 10px;
+  right: max(14px, 4vw);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#theme-toggle:active { border-color: currentColor; }
+#theme-toggle:hover { border-color: currentColor; color: var(--hover); }
+#theme-toggle:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+@media screen and (min-width: 1140px) {
+  #theme-toggle:not([hidden]) { position: fixed; top: 24px; right: 24px; }
+}
+@media screen and (max-width: 760px) {
+  #theme-toggle:not([hidden]) { top: 16px; }
+}
+@media print {
+  #theme-toggle:not([hidden]) { display: none; }
 }
 @media screen and (max-height: 530px) {
   header.profile { position: static; }

@@ -5,9 +5,10 @@ This site uses the [HTML edition of Minimal Light](https://github.com/yaoyao-liu
 ## Editing the page
 
 - Edit the profile and its links in the `<header>` in [index.html](index.html).
-- Edit the sections within `<main>` in [index.html](index.html). News is empty until you add an announcement.
+- Edit the sections within `<main>` in [index.html](index.html). Uncomment the News section when you have an announcement.
 - The publication list is a snapshot of [Google Scholar](https://scholar.google.com/citations?user=rNe-sF8AAAAJ&hl=en&sortby=pubdate) on December 17, 2026. To add a paper, duplicate an entry in the appropriate year group. Keep the newest entries first and update the title, byline, venue, links and link labels.
 - Adjust the circle diameter, zoom and framing using the four `--portrait-` variables in [profile.css](assets/css/profile.css). The same framing works on phones.
+- The sun and moon button switches between dark blue and white. The default is set by `data-theme="dark"` on the opening tag in [index.html](index.html). Each visitor’s browser saves their choice under `jaychao-theme` when local storage is available.
 - Save your changes and refresh the browser.
 
 ## Before publishing

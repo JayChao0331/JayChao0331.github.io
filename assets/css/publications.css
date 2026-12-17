@@ -121,8 +121,8 @@ main :is(.authors, .entries p, .program) { text-wrap: pretty; }
   margin-top: 1.3rem;
   padding-top: 1.2rem;
 }
-@media (prefers-color-scheme: dark) {
-  main {
+@media screen {
+  [data-theme="dark"] main {
     --ink: #f1f3f8;
     --copy: #dadbdf;
     --link: #92d3f7;
