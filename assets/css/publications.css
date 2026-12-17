@@ -1,0 +1,148 @@
+/* Text-only publication list and experience entries for Minimal Light. */
+main {
+  --link: #125f8d;
+  --ink: #203546;
+  --copy: #414b55;
+  --secondary: #526373;
+  --fine-rule: #e3eaf0;
+  --control: #b7cbda;
+  color: var(--copy);
+  font-size: 1.075rem;
+  line-height: 1.5;
+}
+main a { color: var(--link); }
+main a:hover, main a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+main p, main ol, main ul { margin: 0; }
+main li { margin: 0; }
+main strong { font-weight: 600; color: var(--ink); }
+main section { scroll-margin-top: 2rem; }
+main h3, main h4 { margin: 0; color: var(--ink); }
+main h4 { font-size: 1em; line-height: 1.28; }
+main sup { font-size: .66em; line-height: 0; }
+main :is(.paper-title, .entries h3, .entries h4) { text-wrap: balance; }
+main :is(.authors, .entries p, .program) { text-wrap: pretty; }
+.authors :is(span, strong) { white-space: nowrap; }
+.papers, .entries { list-style: none; padding: 0; }
+.paper-year {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: start;
+}
+.paper-year + .paper-year {
+  border-top: 1px solid var(--fine-rule);
+  padding-top: 1.25rem;
+  margin-top: 1.35rem;
+}
+.paper-year h3 {
+  color: var(--accent);
+  font-size: 1.14rem;
+  font-weight: 500;
+  line-height: 1.25;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.papers li + li { margin-top: 1.36rem; }
+.papers .paper-title { font-size: 1.12rem; }
+.papers .paper-title:lang(zh-Hant) {
+  font-family: "Songti TC", "Noto Serif CJK TC", "PingFang TC", serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.authors, .venue {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-top: .23rem;
+}
+.venue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .26rem .45rem;
+  color: var(--secondary);
+}
+.venue em { margin-right: .13rem; }
+.venue a {
+  display: inline-block;
+  padding: .04rem .4rem .11rem;
+  border: 1px solid var(--control);
+  border-radius: .25rem;
+  font-size: .87rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.venue a:hover, .venue a:focus-visible {
+  text-decoration: none;
+  color: var(--accent);
+  border-color: currentColor;
+}
+/* Teaching, competitions and recognition */
+.institution {
+  color: var(--accent);
+  font-size: 1.18rem;
+  line-height: 1.4;
+}
+.institution span {
+  color: var(--secondary);
+  font-size: 1.03rem;
+  font-weight: 400;
+  margin-left: .36rem;
+  display: inline-block;
+}
+.institution span::before { content: "·"; margin-right: .5rem; }
+.teaching-note { margin-top: .68rem; text-wrap: pretty; }
+.teaching-note, .program, .entries p { font-size: 1.015rem; line-height: 1.45; }
+.program { margin-top: .18rem; color: var(--secondary); }
+.entries li {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  gap: .18rem 1.25rem;
+  align-items: baseline;
+}
+.entries li + li { margin-top: 1.2rem; }
+.entries h3 { font-size: 1.12rem; line-height: 1.3; }
+.entries p { grid-column: 1 / -1; }
+.entries .recognition, .courses p { color: var(--secondary); }
+.entries .recognition strong { color: var(--link); }
+.when {
+  color: var(--secondary);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: .98rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.courses { margin-top: .82rem; }
+.courses li + li { margin-top: .85rem; }
+.courses + .institution {
+  border-top: 1px solid var(--fine-rule);
+  margin-top: 1.3rem;
+  padding-top: 1.2rem;
+}
+@media (prefers-color-scheme: dark) {
+  main {
+    --ink: #f1f3f8;
+    --copy: #dadbdf;
+    --link: #92d3f7;
+    --secondary: #b9c7d6;
+    --fine-rule: #393f50;
+    --control: #586e87;
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 900px), screen and (max-width: 530px) {
+  .paper-year, .entries li { grid-template-columns: 1fr; }
+  .paper-year h3 { margin-bottom: .75rem; }
+  .when { grid-row: 1; }
+  .entries li + li { margin-top: 1.35rem; }
+  .institution span { display: block; margin-left: 0; }
+  .institution span::before { content: none; }
+  .venue a { padding: .15rem .48rem .21rem; }
+  .venue { row-gap: .36rem; }
+}
+@media print {
+  main { color: #151515; font-size: 11pt; }
+  .paper-year li, .entries li { break-inside: avoid; }
+  main h2, .institution { break-after: avoid; }
+}

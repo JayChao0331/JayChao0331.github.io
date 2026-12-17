@@ -1,0 +1,20 @@
+/* Minimal Light's typefaces, served locally. */
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("../fonts/crimson-pro-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  src: url("../fonts/ubuntu-mono-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  color: #595959;
+  font: 400 16px/1.5 "Crimson Pro", Georgia, serif;
+}

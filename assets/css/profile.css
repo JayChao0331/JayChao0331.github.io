@@ -1,0 +1,125 @@
+/* Personal settings for the HTML edition of Minimal Light. */
+:root {
+  color-scheme: light dark;
+  --rule: #d8e1e9;
+  --accent: #043361;
+  --hover: #126a9c;
+  --portrait-size: 180px;
+  --portrait-zoom: 329%;
+  --portrait-x: 50.7%;
+  --portrait-y: 63.05%;
+}
+* { box-sizing: border-box; }
+body { padding: 0; }
+div.wrapper {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(40px, 6vw, 82px);
+  width: min(980px, 90%);
+  margin: clamp(56px, 9vh, 110px) auto 3rem;
+}
+header.profile {
+  position: sticky;
+  top: 3rem;
+  float: none;
+  width: 100%;
+  padding: 0;
+}
+.image.avatar {
+  width: var(--portrait-size);
+  aspect-ratio: 1;
+  display: block;
+  overflow: hidden;
+  margin: 0 auto 1.3rem;
+  border-radius: 50%;
+}
+/* Move the photograph behind the circle, keeping the original file intact. */
+.image.avatar img {
+  position: absolute;
+  width: var(--portrait-zoom);
+  max-width: none;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-1 * var(--portrait-x)), calc(-1 * var(--portrait-y)));
+  border-radius: 0;
+  padding: 0;
+}
+.profile h1 { margin: 0 0 .75rem; font-size: 1.82rem; }
+.profile p { margin: 0; line-height: 1.45; }
+.position { font-size: 1.1rem; }
+.affiliation { font-size: 1.04rem; }
+.affiliation a { color: inherit; }
+.affiliation a:hover {
+  color: var(--hover);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+.profile .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: .15rem;
+  margin-top: .65rem;
+}
+.profile .social-icons a {
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transition: transform .15s ease;
+}
+.profile .social-icons a:hover { transform: scale(1.1); background: transparent; }
+main { min-width: 0; }
+main section {
+  float: none;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  display: flow-root;
+}
+main section + section { margin-top: 2.05rem; }
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 .78rem;
+  font-size: 1.6rem;
+}
+main h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  transform: translateY(.12em);
+}
+/* Space for the empty sections disappears as soon as an entry is added. */
+main h2:only-child { margin-bottom: .3rem; }
+@media (prefers-color-scheme: dark) {
+  :root { --rule: #404657; --accent: #90d4f6; --hover: #ace0fb; }
+  h1, h2, h3, h4 { color: var(--accent); }
+  .social-icons img { filter: brightness(0) saturate(100%) invert(87%) sepia(32%) saturate(1291%) hue-rotate(169deg); }
+}
+@media screen and (max-height: 530px) {
+  header.profile { position: static; }
+}
+@media print, screen and (max-width: 760px) {
+  :root { --portrait-size: 148px; }
+  div.wrapper {
+    display: block;
+    width: min(90%, 600px);
+    margin: 2.25rem auto 1rem;
+  }
+  header.profile { position: static; margin-bottom: 2rem; }
+  .image.avatar { margin-bottom: 1rem; }
+  .profile h1 { margin-bottom: .5rem; }
+  main h2 { font-size: 1.45rem; }
+  main h2:only-child { margin-bottom: .15rem; }
+  main section + section { margin-top: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile .social-icons a, .profile .social-icons a:hover { transition: none; transform: none; }
+}
