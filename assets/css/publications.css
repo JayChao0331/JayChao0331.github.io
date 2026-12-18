@@ -79,7 +79,24 @@ main :is(.authors, .entries p, .program) { text-wrap: pretty; }
   color: var(--accent);
   border-color: currentColor;
 }
-/* Teaching, competitions and recognition */
+/* Education, teaching, competitions and recognition */
+.degree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.25rem;
+  container-type: inline-size;
+}
+.gpa {
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  color: var(--secondary);
+  font-size: .98rem;
+}
+@container (max-width: 32rem) {
+  .gpa { flex-basis: 100%; }
+}
 .institution {
   color: var(--accent);
   font-size: 1.18rem;
