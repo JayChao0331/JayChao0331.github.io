@@ -75,21 +75,19 @@ a:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
 .resume-download {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: .4rem;
   min-height: 44px;
-  margin-top: .6rem;
-  padding: .45rem .9rem;
   color: var(--accent);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.25;
-  border: 1px solid var(--rule);
-  border-radius: .4rem;
 }
-.resume-download:hover, .resume-download:focus-visible {
-  color: var(--hover);
-  border-color: currentColor;
+.resume-download span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
 }
+.resume-download:hover, .resume-download:focus-visible { color: var(--hover); }
 @media print {
   .resume-download { display: none; }
 }
